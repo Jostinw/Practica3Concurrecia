@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Concurrentes - Sexto Ciclo UNL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-900 text-white min-h-screen font-sans flex flex-col">
+    <!-- Header -->
+    <header class="bg-blue-900 text-white p-6 shadow-lg border-b border-blue-700">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold text-blue-300">Arquitectura de Sistemas Distribuidos</h1>
+                <p class="text-blue-100 mt-1">Práctica Nro. 3: Mecanismos de Sincronización</p>
+            </div>
+            <div class="text-right border-l-2 border-blue-500 pl-4 hidden md:block">
+                <p class="text-sm uppercase tracking-wider text-blue-300 font-semibold">Sexto Ciclo</p>
+                <p class="text-lg font-bold text-white">Computación UNL</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="container mx-auto flex-grow flex flex-col md:flex-row gap-6 p-6 mt-4">
+        <!-- Sidebar Navigation -->
+        <nav class="w-full md:w-1/4 bg-gray-800 rounded-xl shadow-xl overflow-hidden border border-gray-700 h-fit">
+            <div class="p-4 bg-gray-700 font-bold border-b border-gray-600 text-gray-200">
+                Menú de Ejercicios
+            </div>
+            <ul class="flex flex-col p-2 space-y-1 nav-links">
+                <li><button class="nav-btn w-full text-left p-3 rounded-lg hover:bg-blue-800 transition active-btn bg-blue-600" data-target="ej1">1. Taquilla (Mutex)</button></li>
+                <li><button class="nav-btn w-full text-left p-3 rounded-lg hover:bg-gray-700 transition" data-target="ej2">2. Gimnasio (Semáforos)</button></li>
+                <li><button class="nav-btn w-full text-left p-3 rounded-lg hover:bg-gray-700 transition" data-target="ej3">3. Panadería (Prod-Cons)</button></li>
+                <li><button class="nav-btn w-full text-left p-3 rounded-lg hover:bg-gray-700 transition" data-target="ej4">4. Tablón (Lect-Esc)</button></li>
+                <li><button class="nav-btn w-full text-left p-3 rounded-lg hover:bg-gray-700 transition" data-target="ej5">5. Encuentro (Barreras)</button></li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <section class="w-full md:w-3/4 flex flex-col gap-6">
+            <!-- Details Panel -->
+            
+            <!-- Ejercicio 1 -->
+            <div class="bg-gray-800 rounded-xl shadow-xl border border-gray-700 p-6 view-section active-view" id="ej1">
+                <h2 class="text-2xl font-bold text-blue-400 mb-2">Ejercicio 1: El Dilema de la Taquilla</h2>
+                <p class="text-gray-300 mb-4">Demostración de Exclusión Mutua mediante <code class="bg-gray-900 px-2 py-1 rounded text-pink-400">threading.Lock()</code>.</p>
+                <div class="bg-gray-900 p-4 rounded-lg flex flex-col gap-4 border border-gray-700">
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">N (Hilos)</label>
+                            <input type="number" id="ej1-hilos" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="5" min="1" max="20">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">M (Ventas por Hilo)</label>
+                            <input type="number" id="ej1-ventas" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="100000" min="100" max="2000000" step="100">
+                        </div>
+                        <div class="flex-1 flex justify-center items-end pb-2">
+                            <label class="flex items-center cursor-pointer">
+                                <div class="relative">
+                                    <input type="checkbox" id="use-mutex" class="sr-only" checked>
+                                    <div class="block bg-gray-600 w-14 h-8 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition transform translate-x-6 bg-blue-500"></div>
+                                </div>
+                                <div class="ml-3 text-gray-200 font-medium">Usar Mutex</div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="btn-run bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition transform hover:-translate-y-1" id="btn-run-ej1">Ejecutar Simulación</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 2 -->
+            <div class="bg-gray-800 rounded-xl shadow-xl border border-gray-700 p-6 view-section hidden" id="ej2">
+                <h2 class="text-2xl font-bold text-blue-400 mb-2">Ejercicio 2: El Gimnasio</h2>
+                <p class="text-gray-300 mb-4">Semáforos de conteo limitando la concurrencia: <code class="bg-gray-900 px-2 py-1 rounded text-pink-400">threading.Semaphore(n)</code>.</p>
+                <div class="bg-gray-900 p-4 rounded-lg flex flex-col gap-4 border border-gray-700">
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Máquinas Disponibles</label>
+                            <input type="number" id="ej2-maquinas" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="3" min="1" max="10">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Atletas esperando</label>
+                            <input type="number" id="ej2-atletas" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="8" min="1" max="50">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="btn-run bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition transform hover:-translate-y-1" id="btn-run-ej2">Ejecutar Simulación</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ejercicio 3 -->
+            <div class="bg-gray-800 rounded-xl shadow-xl border border-gray-700 p-6 view-section hidden" id="ej3">
+                <h2 class="text-2xl font-bold text-blue-400 mb-2">Ejercicio 3: La Vitrina de la Panadería</h2>
+                <p class="text-gray-300 mb-4">Productor-Consumidor con Buffer Circular coordinado con semáforos.</p>
+                <div class="bg-gray-900 p-4 rounded-lg flex flex-col gap-4 border border-gray-700">
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Capacidad de Vitrina</label>
+                            <input type="number" id="ej3-capacidad" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="10" min="1" max="20">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Panes a Producir</label>
+                            <input type="number" id="ej3-panes" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="20" min="1" max="100">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="btn-run bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition transform hover:-translate-y-1" id="btn-run-ej3">Ejecutar Simulación</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 4 -->
+            <div class="bg-gray-800 rounded-xl shadow-xl border border-gray-700 p-6 view-section hidden" id="ej4">
+                <h2 class="text-2xl font-bold text-blue-400 mb-2">Ejercicio 4: El Tablón de Notas</h2>
+                <p class="text-gray-300 mb-4">Lectores-Escritores (Prioridad Lector).</p>
+                <div class="bg-gray-900 p-4 rounded-lg flex flex-col gap-4 border border-gray-700">
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Estudiantes (Lectores)</label>
+                            <input type="number" id="ej4-lectores" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="10" min="1" max="30">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Profesores (Escritores)</label>
+                            <input type="number" id="ej4-escritores" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="2" min="1" max="10">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="btn-run bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition transform hover:-translate-y-1" id="btn-run-ej4">Ejecutar Simulación</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 5 -->
+            <div class="bg-gray-800 rounded-xl shadow-xl border border-gray-700 p-6 view-section hidden" id="ej5">
+                <h2 class="text-2xl font-bold text-blue-400 mb-2">Ejercicio 5: El Punto de Encuentro</h2>
+                <p class="text-gray-300 mb-4">Barreras de Sincronización usando <code class="bg-gray-900 px-2 py-1 rounded text-pink-400">threading.Condition()</code>.</p>
+                <div class="bg-gray-900 p-4 rounded-lg flex flex-col gap-4 border border-gray-700">
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Hilos en la Barrera</label>
+                            <input type="number" id="ej5-hilos" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white" value="5" min="2" max="20">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button class="btn-run bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition transform hover:-translate-y-1" id="btn-run-ej5">Ejecutar Simulación</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Dashboard -->
+            <div class="bg-gray-800 rounded-xl shadow-xl border border-gray-700 flex flex-col overflow-hidden">
+                <div class="p-4 bg-gray-700 border-b border-gray-600 flex justify-between items-center">
+                    <h3 class="font-bold text-gray-200">Panel de Resultados y Logs</h3>
+                    <div class="flex gap-4 items-center">
+                        <span class="text-sm text-gray-400">Tiempo de ejecución:</span>
+                        <span id="time-ms" class="font-mono text-blue-400 font-bold bg-gray-900 px-3 py-1 rounded">0 ms</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row border-b border-gray-700">
+                    <div class="flex-1 p-4 border-b md:border-b-0 md:border-r border-gray-700 bg-gray-900/50">
+                        <p class="text-xs text-gray-400 uppercase font-semibold mb-1">Resultado Esperado</p>
+                        <p id="expected-res" class="font-medium text-blue-300">--</p>
+                    </div>
+                    <div class="flex-1 p-4 bg-gray-900/50">
+                        <p class="text-xs text-gray-400 uppercase font-semibold mb-1">Resultado Obtenido</p>
+                        <p id="actual-res" class="font-medium text-green-400">--</p>
+                    </div>
+                </div>
+                
+                <div class="flex border-b border-gray-700">
+                    <div class="w-full p-4 bg-gray-900/80">
+                        <p class="text-xs text-gray-400 uppercase font-semibold mb-1">Validación y Diagnóstico</p>
+                        <p id="validacion-res" class="font-medium text-purple-400">--</p>
+                    </div>
+                </div>
+
+                <div class="p-0 flex-grow bg-black">
+                    <div id="terminal-logs" class="font-mono text-sm p-4 h-64 overflow-y-auto w-full leading-relaxed custom-scrollbar">
+                        <div class="text-blue-400">> Sistema inicializado. Seleccione un ejercicio y configure los parámetros.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-6 text-gray-500 border-t border-gray-800 mt-auto">
+        <p class="font-bold text-gray-400">Universidad Nacional de Loja - Computación</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
